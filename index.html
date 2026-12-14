@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPE 2 · Mis tareas</title>
+<meta name="claude:search" content="Página web personal para publicar las tareas de la asignatura IPE 2. Tiene una portada con ilustración de fichas de tareas, un buscador y filtro por tema, y tarjetas que abren el detalle de cada tarea. Estilo cartel moderno en azul cobalto con amarillo y coral, parecido a un portafolio de estudiante.">
+<meta name="description" content="Portafolio con las tareas de la asignatura IPE 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#inicio">IPE<span>2</span></a>
+    <nav>
+      <a href="#tareas">Tareas</a>
+      <a href="#sobre">Sobre la web</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <p class="kicker">Curso 2026–2027</p>
+        <h1>Mis tareas de IPE 2, todas en un sitio.</h1>
+        <p class="lead">Aquí voy subiendo cada tarea de la asignatura a medida que la hago: el enunciado, mi trabajo y los archivos que entrego.</p>
+        <div class="cta">
+          <a class="btn" href="#tareas">Ver las tareas</a>
+          <span class="count"><b id="nTareas">0</b> tareas publicadas</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 380" role="img">
+          <g transform="rotate(-9 210 190)">
+            <rect x="70" y="70" width="250" height="300" rx="18" fill="#ffd23f"/>
+          </g>
+          <g transform="rotate(5 210 190)">
+            <rect x="95" y="40" width="250" height="300" rx="18" fill="#ff5a36"/>
+          </g>
+          <g transform="rotate(-2 210 190)">
+            <rect x="80" y="20" width="250" height="310" rx="18" fill="#fff"/>
+            <rect x="80" y="20" width="250" height="64" rx="18" fill="#0b1030"/>
+            <rect x="80" y="64" width="250" height="20" fill="#0b1030"/>
+            <text x="104" y="62" font-family="Archivo, sans-serif" font-weight="900" font-size="28" fill="#fff">Tarea 01</text>
+            <circle cx="300" cy="52" r="12" fill="#ffd23f"/>
+            <g fill="#dfe4ff">
+              <rect x="104" y="110" width="200" height="12" rx="6"/>
+              <rect x="104" y="134" width="170" height="12" rx="6"/>
+              <rect x="104" y="158" width="185" height="12" rx="6"/>
+            </g>
+            <g font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#0b1030">
+              <rect x="104" y="196" width="22" height="22" rx="6" fill="#1f3cff"/>
+              <path d="M109 207l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <text x="138" y="213">Enunciado</text>
+              <rect x="104" y="230" width="22" height="22" rx="6" fill="#1f3cff"/>
+              <path d="M109 241l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <text x="138" y="247">Mi respuesta</text>
+              <rect x="104" y="264" width="22" height="22" rx="6" fill="none" stroke="#1f3cff" stroke-width="2.5"/>
+              <text x="138" y="281">Archivo PDF</text>
+            </g>
+          </g>
+          <g transform="rotate(38 360 250)">
+            <rect x="345" y="150" width="26" height="170" rx="4" fill="#ffd23f"/>
+            <rect x="345" y="150" width="26" height="22" fill="#ff5a36"/>
+            <path d="M345 320 L358 350 L371 320 Z" fill="#f3d2a2"/>
+            <path d="M353 338 L358 350 L363 338 Z" fill="#0b1030"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="tareas" id="tareas">
+    <div class="wrap">
+      <div class="head">
+        <h2>Tareas</h2>
+        <div class="tools">
+          <label class="search">
+            <span class="sr">Buscar tarea</span>
+            <input id="q" type="search" placeholder="Buscar por título o tema…" autocomplete="off">
+          </label>
+          <div class="chips" id="chips" role="group" aria-label="Filtrar por tema"></div>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>No hay ninguna tarea que coincida con la búsqueda.</p>
+    </div>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <div class="wrap sobre-in">
+      <h2>Sobre esta web</h2>
+      <p>Es mi portafolio de la asignatura IPE 2. Cada tarjeta es una tarea: pulsa en ella para ver el enunciado, lo que he hecho y descargar los archivos.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>IPE 2 · Portafolio de tareas</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<dialog id="detalle" aria-labelledby="dTitulo">
+  <article>
+    <button class="close" id="cerrar" aria-label="Cerrar">×</button>
+    <div id="dBody"></div>
+  </article>
+</dialog>
+
+<script src="tareas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
